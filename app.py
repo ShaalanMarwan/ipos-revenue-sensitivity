@@ -911,7 +911,7 @@ with tab2:
                 y=[d0 * 100.0, d_new * 100.0],
                 mode="lines+markers+text",
                 text=["x₀", "x₀ + h"],
-                textposition="top right",
+                textposition=["top left", "bottom left"],
                 textfont=dict(size=13, color="#FFFFFF"),
                 line=dict(color=AMBER, width=3.5),
                 marker=dict(size=10, color=[SLATE_DARK, AMBER], line=dict(width=1.5, color="white")),
@@ -940,7 +940,7 @@ with tab2:
                 mode="text",
                 text=["∇R (Steepest Ascent)"],
                 textfont=dict(color="#FFF1EE", size=12),
-                textposition="bottom center",
+                textposition="top right",
                 showlegend=False,
             )
         )
@@ -1156,7 +1156,7 @@ with tab4:
             st.plotly_chart(fig_path, use_container_width=True)
 
         with col_r:
-            hdr_r, chk_r = st.columns([1.8, 1])
+            hdr_r, chk_r = st.columns([3.2, 1])
             with hdr_r:
                 st.markdown("#### Approximation Error vs. Step Scale")
             with chk_r:
