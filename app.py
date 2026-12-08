@@ -41,42 +41,47 @@ st.markdown(
     <style>
     /* Clean page spacing for projector & laptop screens */
     .block-container {{
-        padding-top: 1.15rem;
-        padding-bottom: 1.75rem;
-        max-width: 1420px;
+        padding-top: 3.15rem;
+        padding-bottom: 1.5rem;
+        max-width: 1440px;
+    }}
+
+    /* Hide heading anchor links for cleaner presentation slides */
+    [data-testid="stHeaderActionElements"] {{
+        display: none !important;
     }}
 
     /* Header banner */
     .hero-bar {{
         background: linear-gradient(135deg, {TEAL_DARK} 0%, #165B6D 100%);
         color: #FFFFFF;
-        padding: 1.05rem 1.35rem;
-        border-radius: 12px;
-        margin-bottom: 0.9rem;
+        padding: 0.78rem 1.2rem;
+        border-radius: 11px;
+        margin-bottom: 0.65rem;
         display: flex;
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
-        gap: 0.75rem;
+        gap: 0.6rem;
     }}
     .hero-title {{
-        font-size: 1.45rem;
+        font-size: 1.35rem;
         font-weight: 700;
         letter-spacing: -0.01em;
         margin: 0;
         line-height: 1.2;
     }}
     .hero-sub {{
-        font-size: 0.88rem;
+        font-size: 0.84rem;
         color: #CBE4EA;
-        margin-top: 0.25rem;
+        margin-top: 0.18rem;
     }}
     .state-pill {{
         background: rgba(255, 255, 255, 0.14);
         border: 1px solid rgba(255, 255, 255, 0.26);
         border-radius: 999px;
-        padding: 0.42rem 0.9rem;
-        font-size: 0.84rem;
+        padding: 0.36rem 0.85rem;
+        font-size: 0.82rem;
         font-weight: 500;
         color: #FFFFFF;
         white-space: nowrap;
@@ -86,8 +91,8 @@ st.markdown(
     .kpi-grid {{
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 0.7rem;
-        margin-bottom: 0.95rem;
+        gap: 0.6rem;
+        margin-bottom: 0.65rem;
     }}
     @media (max-width: 1050px) {{
         .kpi-grid {{
@@ -98,8 +103,8 @@ st.markdown(
         background: #FFFFFF;
         border: 1px solid {BORDER_LIGHT};
         border-top: 4px solid {TEAL_DARK};
-        border-radius: 10px;
-        padding: 0.72rem 0.9rem;
+        border-radius: 9px;
+        padding: 0.56rem 0.82rem;
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }}
     .kpi-card.amber {{ border-top-color: {AMBER}; }}
@@ -108,23 +113,23 @@ st.markdown(
     .kpi-card.slate {{ border-top-color: {SLATE_DARK}; }}
 
     .kpi-label {{
-        font-size: 0.74rem;
+        font-size: 0.7rem;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.04em;
         color: {SLATE_MUTED};
-        margin-bottom: 0.2rem;
+        margin-bottom: 0.14rem;
     }}
     .kpi-val {{
-        font-size: 1.4rem;
+        font-size: 1.3rem;
         font-weight: 700;
         color: {SLATE_DARK};
         line-height: 1.15;
     }}
     .kpi-delta {{
-        font-size: 0.8rem;
+        font-size: 0.77rem;
         font-weight: 600;
-        margin-top: 0.22rem;
+        margin-top: 0.16rem;
         color: {SLATE_MUTED};
     }}
     .kpi-delta.pos {{ color: {GREEN}; }}
@@ -137,11 +142,11 @@ st.markdown(
         border: 1px solid {BORDER_LIGHT};
         border-left: 4px solid {TEAL_DARK};
         border-radius: 8px;
-        padding: 0.65rem 0.95rem;
-        margin-bottom: 0.85rem;
-        font-size: 0.9rem;
+        padding: 0.52rem 0.9rem;
+        margin-bottom: 0.65rem;
+        font-size: 0.88rem;
         color: {SLATE_DARK};
-        line-height: 1.45;
+        line-height: 1.4;
     }}
 
     /* Clean formula & insight cards (pure HTML, no broken raw LaTeX) */
@@ -193,19 +198,27 @@ st.markdown(
         display: inline-block;
     }}
 
-    /* Sidebar polish */
+    /* Sidebar polish — fits all controls without scrolling on 900px displays */
     section[data-testid="stSidebar"] .block-container {{
-        padding-top: 1rem;
+        padding-top: 0.65rem;
+        padding-bottom: 0.75rem;
+    }}
+    section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {{
+        gap: 0.42rem;
+    }}
+    section[data-testid="stSidebar"] hr {{
+        margin: 0.28rem 0 !important;
     }}
     .sidebar-summary {{
         background: {TEAL_LIGHT};
         border: 1px solid #B8D9E1;
         border-radius: 8px;
-        padding: 0.6rem 0.75rem;
-        font-size: 0.82rem;
+        padding: 0.5rem 0.7rem;
+        font-size: 0.8rem;
         color: {TEAL_DARK};
-        margin-bottom: 0.75rem;
-        line-height: 1.45;
+        margin-top: 0.15rem;
+        margin-bottom: 0.35rem;
+        line-height: 1.4;
     }}
 
     /* Tab bar readability */
@@ -219,6 +232,13 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+
+def fmt_signed_usd(val, decimals=2, html=False):
+    """Format signed dollar amounts cleanly as +$12.34 or -$12.34."""
+    sign = "+" if val >= 0 else "-"
+    dollar = "&#36;" if html else "$"
+    return f"{sign}{dollar}{abs(val):,.{decimals}f}"
 
 
 # ---------------------------------------------------------------------------
@@ -523,7 +543,7 @@ st.markdown(
             </div>
         </div>
         <div class="state-pill">
-            Step h = ({actual_h[0]:+.1f}&#36;, {actual_h[1]*100:+.0f}% disc, {actual_h[2]*100:+.0f}&#36; ads)
+            Step h = ({fmt_signed_usd(actual_h[0], 1, html=True)}, {actual_h[1]*100:+.0f}% disc, {fmt_signed_usd(actual_h[2]*100, 0, html=True)} ads)
         </div>
     </div>
     """,
@@ -551,21 +571,21 @@ st.markdown(
         <div class="kpi-card amber">
             <div class="kpi-label">1st-Order Taylor (T₁)</div>
             <div class="kpi-val">&#36;{res['t1']:,.2f}</div>
-            <div class="kpi-delta {lin_cls}">{res['linear_term']:+,.2f} linear term</div>
+            <div class="kpi-delta {lin_cls}">{fmt_signed_usd(res['linear_term'], 2, html=True)} linear term</div>
         </div>
         <div class="kpi-card coral">
             <div class="kpi-label">2nd-Order Taylor (T₂)</div>
             <div class="kpi-val">&#36;{res['t2']:,.2f}</div>
-            <div class="kpi-delta {quad_cls}">{res['quad_term']:+,.2f} Hessian term</div>
+            <div class="kpi-delta {quad_cls}">{fmt_signed_usd(res['quad_term'], 2, html=True)} Hessian term</div>
         </div>
         <div class="kpi-card green">
             <div class="kpi-label">Exact Revenue R(x₀+h)</div>
             <div class="kpi-val">&#36;{res['exact']:,.2f}</div>
-            <div class="kpi-delta {delta_cls}">{delta_R:+,.2f} ({delta_Q:+.1f} units)</div>
+            <div class="kpi-delta {delta_cls}">{fmt_signed_usd(delta_R, 2, html=True)} ({delta_Q:+.1f} units)</div>
         </div>
         <div class="kpi-card">
             <div class="kpi-label">T₂ Approximation Error</div>
-            <div class="kpi-val">&#36;{res['err_t2']:.2f} <span style="font-size:0.9rem;color:{SLATE_MUTED};">({res['pct_err_t2']:.2f}%)</span></div>
+            <div class="kpi-val">&#36;{res['err_t2']:.2f} <span style="font-size:0.86rem;color:{SLATE_MUTED};">({res['pct_err_t2']:.2f}%)</span></div>
             <div class="kpi-delta amber">{err_sub}</div>
         </div>
     </div>
@@ -595,46 +615,33 @@ with tab1:
     st.markdown(
         f"""
         <div class="takeaway-bar">
-            <b>Live Takeaway:</b> Moving from <b>x₀</b> by <b>h</b> shifts exact daily revenue by
-            <b>{delta_R:+,.2f}</b> (to <b>&#36;{res['exact']:,.2f}</b>).
-            The flat 1st-order tangent plane misses by <b>&#36;{res['err_t1']:.2f}</b>, while adding
-            the 2nd-order Hessian curvature term ({res['quad_term']:+,.2f}) cuts the error to
+            <b>Live Takeaway:</b> Shifting <b>x₀</b> by <b>h</b> changes exact revenue by
+            <b>{fmt_signed_usd(delta_R, 2, html=True)}</b> (to <b>&#36;{res['exact']:,.2f}</b>).
+            Linear T₁ misses by <b>&#36;{res['err_t1']:.2f}</b>; adding Hessian curvature ({fmt_signed_usd(res['quad_term'], 2, html=True)}) cuts error to
             <b>&#36;{res['err_t2']:.2f}</b> ({res['pct_err_t2']:.2f}%).
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    ctrl_col, plot_col = st.columns([1, 2.85])
+    ctrl_col, plot_col = st.columns([1, 3.2])
 
     with ctrl_col:
         st.markdown("#### 3D View Controls")
         axis_pair = st.radio(
-            "Choose 2 Axes (3rd Variable Held at x₀)",
+            "Choose 2 Axes (3rd Held at x₀)",
             [
                 "Price (p) vs. Discount (d)",
                 "Price (p) vs. Ad Spend (a)",
                 "Discount (d) vs. Ad Spend (a)",
             ],
         )
-        show_t1 = st.checkbox("Show 1st-Order Tangent Plane (T₁)", value=True)
-        show_t2 = st.checkbox("Show 2nd-Order Curvature Bowl (T₂)", value=True)
+        show_t1 = st.checkbox("1st-Order Tangent Plane (T₁)", value=True)
+        show_t2 = st.checkbox("2nd-Order Curvature Bowl (T₂)", value=True)
         span_mult = st.slider("Surface Zoom Window", 0.5, 1.8, 1.0, 0.1)
 
-        st.markdown(
-            f"""
-            <div class="card-box">
-                <div class="card-title">Full 3D Taylor Breakdown</div>
-                • Baseline R(x₀): <b>&#36;{res['R0']:,.2f}</b><br>
-                • 1st-Order ∇R<sup>T</sup>h: <b>{res['linear_term']:+,.2f}</b><br>
-                • 2nd-Order ½ h<sup>T</sup>H<sub>R</sub>h: <b>{res['quad_term']:+,.2f}</b><br>
-                <hr style="margin:0.45rem 0;border:none;border-top:1px solid {BORDER_LIGHT};">
-                • <b>T₁</b> = &#36;{res['t1']:,.2f} <span style="color:{SLATE_MUTED};">(err &#36;{res['err_t1']:.2f})</span><br>
-                • <b>T₂</b> = &#36;{res['t2']:,.2f} <span style="color:{SLATE_MUTED};">(err &#36;{res['err_t2']:.2f})</span><br>
-                • <b>Exact</b> = &#36;{res['exact']:,.2f}
-            </div>
-            """,
-            unsafe_allow_html=True,
+        st.caption(
+            "Drag to orbit, scroll to zoom. Your view angle stays locked while testing presets & sliders."
         )
 
     with plot_col:
@@ -734,9 +741,10 @@ with tab1:
         st.markdown(
             f"""
             <div class="legend-row">
-                <span class="legend-pill"><span class="dot" style="background:{TEAL_MID};"></span>Exact Revenue Surface R</span>
-                <span class="legend-pill"><span class="dot" style="background:{AMBER};"></span>1st-Order Tangent Plane (T₁)</span>
-                <span class="legend-pill"><span class="dot" style="background:{CORAL};"></span>2nd-Order Curvature Bowl (T₂)</span>
+                <span class="legend-pill"><span class="dot" style="background:{TEAL_MID};"></span>Exact Revenue R</span>
+                <span class="legend-pill"><span class="dot" style="background:{AMBER};"></span>Tangent Plane T₁</span>
+                <span class="legend-pill"><span class="dot" style="background:{CORAL};"></span>Curvature Bowl T₂</span>
+                <span class="legend-pill"><span class="dot" style="background:{SLATE_DARK};"></span>Baseline x₀ &amp; Slice Pin</span>
                 <span class="legend-pill" style="background:#F8FAFC;color:{SLATE_MUTED};">{fixed_note}</span>
             </div>
             """,
@@ -758,7 +766,7 @@ with tab1:
                     y=dict(show=True, color="rgba(255,255,255,0.22)", width=1),
                 ),
                 showscale=True,
-                colorbar=dict(title="Revenue ($)", len=0.62, thickness=14, x=1.01),
+                colorbar=dict(title="Revenue ($)", len=0.58, y=0.58, thickness=12, x=1.01),
             )
         )
 
@@ -788,17 +796,18 @@ with tab1:
                 )
             )
 
-        # Baseline marker — high contrast in both Dark Mode and Light Mode
+        # Baseline marker — concise label so it never clips inside 3D bounds
         fig3d.add_trace(
             go.Scatter3d(
                 x=[pt0_x],
                 y=[pt0_y],
                 z=[R0],
                 mode="markers+text",
-                text=["Baseline x₀"],
-                textposition="top center",
-                textfont=dict(size=13, color="#38BDF8"),
+                text=["x₀"],
+                textposition="top right",
+                textfont=dict(size=14, color="#0F172A"),
                 marker=dict(size=8, color="#FFFFFF", symbol="diamond", line=dict(color="#0F172A", width=2)),
+                hovertemplate=f"Baseline x₀: ${R0:,.2f}<extra></extra>",
                 name="Baseline x₀",
             )
         )
@@ -823,8 +832,9 @@ with tab1:
         )
 
         fig3d.update_layout(
-            height=540,
-            margin=dict(l=0, r=0, t=10, b=0),
+            height=455,
+            margin=dict(l=0, r=0, t=4, b=0),
+            showlegend=False,
             uirevision=f"3d-{axis_pair}",
             scene=dict(
                 xaxis=dict(title=x_label, backgroundcolor="rgba(148,163,184,0.08)", gridcolor="rgba(148,163,184,0.28)"),
@@ -832,15 +842,14 @@ with tab1:
                 zaxis=dict(title="Daily Revenue ($)", backgroundcolor="rgba(148,163,184,0.08)", gridcolor="rgba(148,163,184,0.28)"),
                 camera=dict(eye=dict(x=1.45, y=-1.05, z=0.68)),
             ),
-            legend=dict(orientation="h", yanchor="bottom", y=0.01, xanchor="left", x=0.01),
         )
         st.plotly_chart(fig3d, use_container_width=True)
 
-        # Transparent note if the 3rd variable was also changed
+        # Transparent note on 2D slice vs. full 3D KPI strip
         st.caption(
-            f"Slice checkpoint at x₀ + h (holding 3rd axis fixed): "
+            f"2D slice at x₀ + h (3rd axis fixed): "
             f"Exact = \\${pt1_exact_slice:,.2f}  |  T₁ = \\${pt1_t1_slice:,.2f}  |  T₂ = \\${pt1_t2_slice:,.2f}. "
-            "Top KPI cards always reflect the full 3-variable step."
+            "Top KPI cards reflect the full 3-variable step."
         )
 
 
@@ -860,8 +869,8 @@ with tab2:
     st.markdown(
         f"""
         <div class="takeaway-bar">
-            <b>Gradient Insight at x₀:</b> Raising price by &#36;1 adds <b>&#36;{g_ana[0]:+.2f}/day</b>,
-            adding &#36;100 in ads adds <b>&#36;{g_ana[2]:+.2f}/day</b>, while increasing discounts
+            <b>Gradient Insight at x₀:</b> Raising price by &#36;1 adds <b>{fmt_signed_usd(g_ana[0], 2, html=True)}/day</b>,
+            adding &#36;100 in ads adds <b>{fmt_signed_usd(g_ana[2], 2, html=True)}/day</b>, while increasing discounts
             <b>{disc_msg}</b> because margin loss outweighs extra unit volume.
         </div>
         """,
@@ -938,9 +947,9 @@ with tab2:
         fig_contour.update_layout(
             xaxis_title="Price p ($)",
             yaxis_title="Discount Rate d (%)",
-            height=485,
-            margin=dict(l=10, r=10, t=12, b=10),
-            legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0),
+            height=435,
+            margin=dict(l=10, r=10, t=28, b=10),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
         )
         st.plotly_chart(fig_contour, use_container_width=True)
 
@@ -976,6 +985,7 @@ with tab2:
                 y=practical_dQ,
                 text=[f"{v:+.1f}" for v in practical_dQ],
                 textposition="outside",
+                cliponaxis=False,
                 marker_color=TEAL_MID,
             )
         )
@@ -986,16 +996,17 @@ with tab2:
                 y=practical_dR,
                 text=[f"{v:+.1f}" for v in practical_dR],
                 textposition="outside",
+                cliponaxis=False,
                 marker_color=AMBER,
             )
         )
+        st.markdown("#### Volume vs. Revenue Trade-Off (+1 Step)")
         fig_jac.update_layout(
             barmode="group",
-            title="Volume vs. Revenue Trade-Off (Practical +1 Step)",
-            height=275,
-            margin=dict(l=10, r=10, t=42, b=10),
+            height=230,
+            margin=dict(l=10, r=10, t=30, b=10),
             yaxis=dict(zeroline=True, zerolinecolor=SLATE_MUTED),
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
         )
         st.plotly_chart(fig_jac, use_container_width=True)
 
@@ -1017,7 +1028,7 @@ with tab3:
             <b>Hessian Curvature Takeaway:</b> The Hessian is symmetric (max|H − H<sup>T</sup>| = {sym_err:.0e})
             and locally <b>{"strictly concave" if is_concave else "indefinite (mixed curvature)"}</b>
             (eigenvalues: {', '.join(f'{ev:,.1f}' for ev in eigvals)}).
-            For your current step, diminishing returns contribute <b>{res['diag_quad']:+,.2f}</b> and cross-lever interactions contribute <b>{res['inter_quad']:+,.2f}</b>.
+            For your current step, diminishing returns contribute <b>{fmt_signed_usd(res['diag_quad'], 2, html=True)}</b> and cross-lever interactions contribute <b>{fmt_signed_usd(res['inter_quad'], 2, html=True)}</b>.
         </div>
         """,
         unsafe_allow_html=True,
@@ -1047,8 +1058,8 @@ with tab3:
             )
         )
         fig_hess.update_layout(
-            height=410,
-            margin=dict(l=10, r=10, t=12, b=10),
+            height=385,
+            margin=dict(l=10, r=10, t=10, b=10),
             yaxis=dict(autorange="reversed"),
         )
         st.plotly_chart(fig_hess, use_container_width=True)
@@ -1064,13 +1075,14 @@ with tab3:
                 x=parts,
                 y=vals,
                 marker_color=colors,
-                text=[f"${v:+,.2f}" for v in vals],
+                text=[fmt_signed_usd(v) for v in vals],
                 textposition="outside",
+                cliponaxis=False,
             )
         )
         fig_quad.update_layout(
-            height=235,
-            margin=dict(l=10, r=10, t=18, b=10),
+            height=225,
+            margin=dict(l=10, r=10, t=24, b=10),
             yaxis=dict(title="Revenue Correction ($)", zeroline=True, zerolinecolor=SLATE_MUTED),
         )
         st.plotly_chart(fig_quad, use_container_width=True)
@@ -1128,34 +1140,37 @@ with tab4:
         col_l, col_r = st.columns(2)
 
         with col_l:
+            st.markdown("#### Revenue Along Campaign Ray")
             fig_path = go.Figure()
             fig_path.add_trace(go.Scatter(x=valid_t, y=exact_curve, name="Exact R(x₀ + th)", line=dict(color=TEAL_DARK, width=3.5)))
             fig_path.add_trace(go.Scatter(x=valid_t, y=t1_curve, name="1st-Order T₁", line=dict(color=AMBER, width=2.5, dash="dash")))
             fig_path.add_trace(go.Scatter(x=valid_t, y=t2_curve, name="2nd-Order T₂", line=dict(color=CORAL, width=2.5, dash="dot")))
             fig_path.add_vline(x=1.0, line_dash="dot", line_color=SLATE_MUTED, annotation_text="Current Step (t=1)")
             fig_path.update_layout(
-                title="Revenue Along Campaign Ray",
                 xaxis_title="Step Scale Multiplier (t)",
                 yaxis_title="Daily Revenue ($)",
-                height=395,
-                margin=dict(l=10, r=10, t=42, b=10),
+                height=345,
+                margin=dict(l=10, r=10, t=30, b=10),
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
             )
             st.plotly_chart(fig_path, use_container_width=True)
 
         with col_r:
-            log_scale = st.checkbox("Use Logarithmic Y-Axis for Error", value=False)
+            hdr_r, chk_r = st.columns([1.8, 1])
+            with hdr_r:
+                st.markdown("#### Approximation Error vs. Step Scale")
+            with chk_r:
+                log_scale = st.checkbox("Log Y-Axis", value=False)
             fig_err = go.Figure()
             fig_err.add_trace(go.Scatter(x=valid_t, y=err1_curve, name="|Exact − T₁| (Linear Error)", line=dict(color=AMBER, width=3)))
             fig_err.add_trace(go.Scatter(x=valid_t, y=err2_curve, name="|Exact − T₂| (Quadratic Error)", line=dict(color=CORAL, width=3)))
             fig_err.add_vline(x=1.0, line_dash="dot", line_color=SLATE_MUTED, annotation_text="Current Step (t=1)")
             fig_err.update_layout(
-                title="Approximation Error vs. Step Scale",
                 xaxis_title="Step Scale Multiplier (t)",
                 yaxis_title="Absolute Revenue Error ($)",
                 yaxis_type="log" if log_scale else "linear",
-                height=360,
-                margin=dict(l=10, r=10, t=42, b=10),
+                height=345,
+                margin=dict(l=10, r=10, t=30, b=10),
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
             )
             st.plotly_chart(fig_err, use_container_width=True)
@@ -1207,6 +1222,7 @@ with tab5:
             horizontal=True,
         )
         if view_mode == "Observed vs. Fitted Revenue":
+            st.markdown(f"#### Observed vs. Model-Predicted Revenue (R² = {r2_R:.3f})")
             fig_fit = go.Figure()
             fig_fit.add_trace(
                 go.Scatter(
@@ -1231,15 +1247,15 @@ with tab5:
                 )
             )
             fig_fit.update_layout(
-                title=f"Observed vs. Model-Predicted Revenue (R² = {r2_R:.3f})",
                 xaxis_title="Observed iPOS Revenue ($)",
                 yaxis_title="Fitted Revenue ($)",
-                height=410,
-                margin=dict(l=10, r=10, t=42, b=10),
+                height=370,
+                margin=dict(l=10, r=10, t=30, b=10),
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
             )
             st.plotly_chart(fig_fit, use_container_width=True)
         else:
+            st.markdown("#### Daily Revenue Residuals Across 60-Day Log")
             fig_res = go.Figure()
             fig_res.add_trace(
                 go.Bar(
@@ -1251,11 +1267,10 @@ with tab5:
             )
             fig_res.add_hline(y=0, line_color=SLATE_DARK, line_width=1.5)
             fig_res.update_layout(
-                title="Daily Revenue Residuals Across 60-Day Log",
                 xaxis_title="Date",
                 yaxis_title="Residual ($)",
-                height=410,
-                margin=dict(l=10, r=10, t=42, b=10),
+                height=370,
+                margin=dict(l=10, r=10, t=12, b=10),
             )
             st.plotly_chart(fig_res, use_container_width=True)
 
@@ -1271,5 +1286,5 @@ with tab5:
         )
         st.dataframe(coef_df, use_container_width=True, hide_index=True)
 
-        with st.expander("View Sample 60-Day iPOS Transaction Log", expanded=True):
+        with st.expander("View Sample 60-Day iPOS Transaction Log", expanded=False):
             st.dataframe(df_pos.head(10), use_container_width=True, hide_index=True)
